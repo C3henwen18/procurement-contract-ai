@@ -106,7 +106,7 @@ def get_reviews():
         'contract_price': r.get('contract_price', ''),
         'supplier_source': r.get('supplier_source', ''),
         'status': r.get('status', '草稿'),
-        'overall_risk': r.get('result', {}).get('checklist', {}).get('overall_risk', ''),
+        'overall_risk': (r.get('result') or {}).get('checklist', {}).get('overall_risk', ''),
         'created_at': r.get('created_at', ''),
         'updated_at': r.get('updated_at', ''),
         'file_name': r.get('file_name', ''),
