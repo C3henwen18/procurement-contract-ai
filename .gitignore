@@ -1,0 +1,9 @@
+*.pyc
+.DS_Store
+.env
+__pycache__/
+.codex-spreadsheet-work/node_modules
+node_modules/
+uploads/
+outputs/
+reviews/

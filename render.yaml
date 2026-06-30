@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: procurement-contract-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 2
+    envVars:
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_API_BASE
+        value: https://api.deepseek.com
+      - key: AI_MODEL
+        value: deepseek-chat
+      - key: AI_API_TYPE
+        value: openai
+      - key: FLASK_DEBUG
+        value: "false"

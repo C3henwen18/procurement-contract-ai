@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>采购与合同审查 AI</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="app-header"><h1><span>采购与合同</span>审查 AI</h1>
+<div class="header-actions">
+<button class="btn btn-primary" onclick="goToNew()">+ 新建审查</button>
+</div></header>
+<main class="app-main">
+
+<!-- 仪表盘 -->
+<div id="view-dash" class="view">
+<div class="page-header"><h2>审查记录</h2>
+<button class="btn btn-primary" onclick="goToNew()">+ 新建审查</button></div>
+<div id="review-list"><div class="loading"><div class="spinner"></div>加载中...</div></div>
+</div>
+
+<!-- 新建审查 -->
+<div id="view-new" class="view hidden">
+<div class="page-header"><h2>新建内控审查</h2>
+<button class="btn btn-secondary" onclick="showView('dash');loadList()">← 返回</button></div>
+<div style="display:flex;gap:24px"><div style="flex:1">
+<div class="card"><div class="card-header">项目基本信息</div><div class="card-body">
+<input class="form-control" name="project_name" placeholder="项目名称 *" style="margin-bottom:12px">
+<div class="form-row"><div class="form-group">
+<input class="form-control" name="supplier" placeholder="供应商名称"></div>
+<div class="form-group"><input class="form-control" name="estimate_amount" placeholder="估算金额"></div></div>
+<div class="form-row"><div class="form-group">
+<input class="form-control" name="budget_amount" placeholder="预算金额"></div>
+<div class="form-group"><input class="form-control" name="contract_price" placeholder="合同价"></div></div>
+<div class="form-row"><div class="form-group">
+<select class="form-control" name="procurement_method">
+<option value="">采购方式</option><option>招标</option><option>询比采购</option><option>谈判采购</option>
+<option>竞价采购</option><option>比选采购</option><option>直接采购</option></select></div>
+<div class="form-group"><select class="form-control" name="supplier_source">
+<option value="">供应商来源</option><option>公告邀请</option><option>直接邀请</option></select></div></div>
+<div class="form-row"><div class="form-group">
+<select class="form-control" name="contract_type">
+<option value="">合同类型</option><option>采购合同</option><option>服务合同</option>
+<option>框架协议</option><option>补充协议</option><option>其他</option></select></div>
+<div class="form-group"><input class="form-control" name="reviewer" placeholder="审查人"></div></div>
+</div></div></div>
+
+<div style="flex:1">
+<div class="card" style="margin-bottom:12px"><div class="card-header">审查类型</div><div class="card-body" style="display:flex;gap:12px">
+<label style="flex:1;padding:10px;border:2px solid #1a56db;border-radius:8px;cursor:pointer;text-align:center;background:#e8effd">
+<input type="radio" name="review_type" value="procurement" checked style="display:none">
+<div style="font-size:22px;margin-bottom:2px">📋</div><div style="font-weight:600;font-size:13px">采购审查</div></label>
+<label style="flex:1;padding:10px;border:2px solid #d1d5db;border-radius:8px;cursor:pointer;text-align:center">
+<input type="radio" name="review_type" value="contract" style="display:none">
+<div style="font-size:22px;margin-bottom:2px">📝</div><div style="font-weight:600;font-size:13px">合同审查</div></label></div></div>
+
+<div class="card" style="margin-bottom:12px"><div class="card-header">上传文件</div><div class="card-body">
+<div id="uploadZone" style="border:2px dashed #d1d5db;border-radius:8px;padding:24px;text-align:center;cursor:pointer;color:#6b7280" onclick="document.getElementById('fileInput').click()">
+📄 点击或拖拽上传文件</div>
+<input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt" style="display:none">
+<div id="fileInfo" class="hidden" style="margin-top:8px"></div>
+</div></div>
+
+<div id="linkedSection" class="card" style="margin-bottom:12px;display:none"><div class="card-header">关联采购审查</div><div class="card-body">
+<select id="linkedSelect" class="form-control"><option value="">-- 不关联 --</option></select>
+<p style="font-size:12px;color:#6b7280;margin-top:4px">合同审查时可引用采购审查结果</p></div></div>
+
+<div class="card"><div class="card-header">AI 审查</div><div class="card-body">
+<button id="startBtn" class="btn btn-success" style="width:100%" onclick="startReview()" disabled>🚀 开始 AI 审查</button>
+<div id="status" class="hidden" style="margin-top:8px"></div></div></div>
+</div></div></div>
+
+<!-- 详情 -->
+<div id="view-detail" class="view hidden">
+<div class="page-header"><h2>审查详情</h2>
+<button class="btn btn-secondary" onclick="showView('dash');loadList()">← 返回</button></div>
+<div id="detail-content"></div>
+</div>
+
+<!-- 报告 -->
+<div id="view-report" class="view hidden">
+<div class="page-header"><h2>审查报告</h2>
+<button class="btn btn-secondary" onclick="showView('dash');loadList()">← 返回</button></div>
+<div id="report-content"></div>
+</div>
+
+<!-- 设置弹窗 -->
+<div id="settingsModal" class="modal-overlay hidden" onclick="if(event.target===this)closeSettings()">
+<div class="modal"><div class="modal-header"><h3>编辑项目信息</h3>
+<button class="modal-close" onclick="closeSettings()">&times;</button></div>
+<div class="modal-body" id="settingsBody"></div></div></div>
+
+</main>
+<script src="/js/app.js?v=1782738825"></script>
+</body></html>
